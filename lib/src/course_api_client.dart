@@ -10,7 +10,7 @@ class CourseApiClient {
     ensureAandiProtocolInterceptor(this.dio);
   }
 
-  static const _coursesPath = '/v1/admin/courses';
+  static const _coursesPath = '/v2/admin/courses';
 
   final String baseUrl;
   final Dio dio;
@@ -47,6 +47,7 @@ class CourseApiClient {
           'title': request.title,
           'description': request.description,
           'phase': request.phase,
+          'attributes': <String, dynamic>{},
         },
       },
     );
@@ -146,6 +147,25 @@ class CourseApiClient {
       statusCode: response.statusCode,
     );
     return Assignment.fromJson(mapData);
+  }
+
+  Future<AssignmentSubmissionStatuses> getAssignmentSubmissionStatuses({
+    required String accessToken,
+    required String courseSlug,
+    required String assignmentId,
+  }) async {
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path:
+          '$_coursesPath/$courseSlug/assignments/$assignmentId/submission-statuses',
+    );
+
+    final mapData = _readMapData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return AssignmentSubmissionStatuses.fromJson(mapData);
   }
 
   Future<List<Assignment>> getAssignments({
