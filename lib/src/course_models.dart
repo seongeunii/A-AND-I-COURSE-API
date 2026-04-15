@@ -35,6 +35,66 @@ abstract class CourseSummary with _$CourseSummary {
 }
 
 @freezed
+abstract class CourseWeek with _$CourseWeek {
+  const factory CourseWeek({
+    @Default('') String id,
+    @Default(0) int weekNo,
+    @Default('') String title,
+    String? startDate,
+    String? endDate,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) = _CourseWeek;
+
+  factory CourseWeek.fromJson(Map<String, dynamic> json) =>
+      _$CourseWeekFromJson(json);
+}
+
+@freezed
+abstract class CourseOutlineCourse with _$CourseOutlineCourse {
+  const factory CourseOutlineCourse({
+    @Default('') String id,
+    @Default('') String slug,
+    @JsonKey(name: 'fieldTag') @Default('NO') String targetTrack,
+    @Default('') String title,
+    String? description,
+    @Default('') String phase,
+  }) = _CourseOutlineCourse;
+
+  factory CourseOutlineCourse.fromJson(Map<String, dynamic> json) =>
+      _$CourseOutlineCourseFromJson(json);
+}
+
+@freezed
+abstract class CourseOutlineAssignment with _$CourseOutlineAssignment {
+  const factory CourseOutlineAssignment({
+    @JsonKey(name: 'assignmentId') @Default('') String id,
+    @Default(0) int weekNo,
+    @Default(0) int orderInWeek,
+    @Default('') String title,
+    @Default('MID') String difficulty,
+    String? startAt,
+    String? endAt,
+    @Default(false) bool checked,
+  }) = _CourseOutlineAssignment;
+
+  factory CourseOutlineAssignment.fromJson(Map<String, dynamic> json) =>
+      _$CourseOutlineAssignmentFromJson(json);
+}
+
+@freezed
+abstract class CourseOutline with _$CourseOutline {
+  const factory CourseOutline({
+    required CourseOutlineCourse course,
+    @Default(0) int totalAssignments,
+    @Default([]) List<CourseOutlineAssignment> assignments,
+  }) = _CourseOutline;
+
+  factory CourseOutline.fromJson(Map<String, dynamic> json) =>
+      _$CourseOutlineFromJson(json);
+}
+
+@freezed
 abstract class CreateCourseRequest with _$CreateCourseRequest {
   const factory CreateCourseRequest({
     required String title,

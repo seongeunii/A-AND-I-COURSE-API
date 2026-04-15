@@ -54,6 +54,101 @@ Map<String, dynamic> _$CourseSummaryToJson(_CourseSummary instance) =>
       'endDate': instance.endDate,
     };
 
+_CourseWeek _$CourseWeekFromJson(Map<String, dynamic> json) => _CourseWeek(
+  id: json['id'] as String? ?? '',
+  weekNo: (json['weekNo'] as num?)?.toInt() ?? 0,
+  title: json['title'] as String? ?? '',
+  startDate: json['startDate'] as String?,
+  endDate: json['endDate'] as String?,
+  createdAt: json['createdAt'] == null
+      ? null
+      : DateTime.parse(json['createdAt'] as String),
+  updatedAt: json['updatedAt'] == null
+      ? null
+      : DateTime.parse(json['updatedAt'] as String),
+);
+
+Map<String, dynamic> _$CourseWeekToJson(_CourseWeek instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'weekNo': instance.weekNo,
+      'title': instance.title,
+      'startDate': instance.startDate,
+      'endDate': instance.endDate,
+      'createdAt': instance.createdAt?.toIso8601String(),
+      'updatedAt': instance.updatedAt?.toIso8601String(),
+    };
+
+_CourseOutlineCourse _$CourseOutlineCourseFromJson(Map<String, dynamic> json) =>
+    _CourseOutlineCourse(
+      id: json['id'] as String? ?? '',
+      slug: json['slug'] as String? ?? '',
+      targetTrack: json['fieldTag'] as String? ?? 'NO',
+      title: json['title'] as String? ?? '',
+      description: json['description'] as String?,
+      phase: json['phase'] as String? ?? '',
+    );
+
+Map<String, dynamic> _$CourseOutlineCourseToJson(
+  _CourseOutlineCourse instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'slug': instance.slug,
+  'fieldTag': instance.targetTrack,
+  'title': instance.title,
+  'description': instance.description,
+  'phase': instance.phase,
+};
+
+_CourseOutlineAssignment _$CourseOutlineAssignmentFromJson(
+  Map<String, dynamic> json,
+) => _CourseOutlineAssignment(
+  id: json['assignmentId'] as String? ?? '',
+  weekNo: (json['weekNo'] as num?)?.toInt() ?? 0,
+  orderInWeek: (json['orderInWeek'] as num?)?.toInt() ?? 0,
+  title: json['title'] as String? ?? '',
+  difficulty: json['difficulty'] as String? ?? 'MID',
+  startAt: json['startAt'] as String?,
+  endAt: json['endAt'] as String?,
+  checked: json['checked'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$CourseOutlineAssignmentToJson(
+  _CourseOutlineAssignment instance,
+) => <String, dynamic>{
+  'assignmentId': instance.id,
+  'weekNo': instance.weekNo,
+  'orderInWeek': instance.orderInWeek,
+  'title': instance.title,
+  'difficulty': instance.difficulty,
+  'startAt': instance.startAt,
+  'endAt': instance.endAt,
+  'checked': instance.checked,
+};
+
+_CourseOutline _$CourseOutlineFromJson(Map<String, dynamic> json) =>
+    _CourseOutline(
+      course: CourseOutlineCourse.fromJson(
+        json['course'] as Map<String, dynamic>,
+      ),
+      totalAssignments: (json['totalAssignments'] as num?)?.toInt() ?? 0,
+      assignments:
+          (json['assignments'] as List<dynamic>?)
+              ?.map(
+                (e) =>
+                    CourseOutlineAssignment.fromJson(e as Map<String, dynamic>),
+              )
+              .toList() ??
+          const [],
+    );
+
+Map<String, dynamic> _$CourseOutlineToJson(_CourseOutline instance) =>
+    <String, dynamic>{
+      'course': instance.course,
+      'totalAssignments': instance.totalAssignments,
+      'assignments': instance.assignments,
+    };
+
 _CreateCourseRequest _$CreateCourseRequestFromJson(Map<String, dynamic> json) =>
     _CreateCourseRequest(
       title: json['title'] as String,

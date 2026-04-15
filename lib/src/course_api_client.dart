@@ -1,16 +1,19 @@
 import 'dart:convert';
+
 import 'package:aandi_api_protocol/aandi_api_protocol.dart';
 import 'package:dio/dio.dart';
-import 'course_models.dart';
 
 import 'course_api_exceptions.dart';
+import 'course_models.dart';
 
 class CourseApiClient {
   CourseApiClient({required this.baseUrl, Dio? dio}) : dio = dio ?? Dio() {
     ensureAandiProtocolInterceptor(this.dio);
   }
 
-  static const _coursesPath = '/v2/admin/courses';
+  static const _adminCoursesPath = '/v2/admin/courses';
+  static const _coursesPath = '/v2/courses';
+  static const _assignmentsPath = '/v2/assignments';
 
   final String baseUrl;
   final Dio dio;
@@ -29,6 +32,176 @@ class CourseApiClient {
         .whereType<Map<String, dynamic>>()
         .map(CourseSummary.fromJson)
         .toList();
+  }
+
+  Future<List<CourseSummary>> getCoursesV2({
+    required String accessToken,
+    String? status,
+    String? phase,
+    String? track,
+  }) async {
+    final query = _buildQueryString(<String, dynamic>{
+      if (status != null) 'status': status,
+      if (phase != null) 'phase': phase,
+      if (track != null) 'track': track,
+    });
+
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_coursesPath$query',
+    );
+
+    final listData = _readListData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return listData
+        .whereType<Map<String, dynamic>>()
+        .map(CourseSummary.fromJson)
+        .toList();
+  }
+
+  Future<CourseSummary> getCourseV2({
+    required String accessToken,
+    required String courseSlug,
+  }) async {
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_coursesPath/$courseSlug',
+    );
+
+    final mapData = _readMapData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return CourseSummary.fromJson(mapData);
+  }
+
+  Future<List<CourseWeek>> getCourseWeeksV2({
+    required String accessToken,
+    required String courseSlug,
+  }) async {
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_coursesPath/$courseSlug/weeks',
+    );
+
+    final listData = _readListData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return listData
+        .whereType<Map<String, dynamic>>()
+        .map(CourseWeek.fromJson)
+        .toList();
+  }
+
+  Future<List<Assignment>> getWeekAssignmentsV2({
+    required String accessToken,
+    required String courseSlug,
+    required int weekNo,
+    String? status,
+  }) async {
+    final query = _buildQueryString(<String, dynamic>{
+      if (status != null) 'status': status,
+    });
+
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_coursesPath/$courseSlug/weeks/$weekNo/assignments$query',
+    );
+
+    final listData = _readListData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return listData
+        .whereType<Map<String, dynamic>>()
+        .map(Assignment.fromJson)
+        .toList();
+  }
+
+  Future<CourseOutline> getCourseOutlineV2({
+    required String accessToken,
+    required String courseSlug,
+  }) async {
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_coursesPath/$courseSlug/outline',
+    );
+
+    final mapData = _readMapData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return CourseOutline.fromJson(mapData);
+  }
+
+  Future<List<Assignment>> getCourseAssignmentsV2({
+    required String accessToken,
+    required String courseSlug,
+    int? weekNo,
+    String? status,
+  }) async {
+    final query = _buildQueryString(<String, dynamic>{
+      if (weekNo != null) 'weekNo': weekNo,
+      if (status != null) 'status': status,
+    });
+
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_coursesPath/$courseSlug/assignments$query',
+    );
+
+    final listData = _readListData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return listData
+        .whereType<Map<String, dynamic>>()
+        .map(Assignment.fromJson)
+        .toList();
+  }
+
+  Future<Assignment> getCourseAssignmentV2({
+    required String accessToken,
+    required String courseSlug,
+    required String assignmentId,
+  }) async {
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_coursesPath/$courseSlug/assignments/$assignmentId',
+    );
+
+    final mapData = _readMapData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return Assignment.fromJson(mapData);
+  }
+
+  Future<CourseSummary> getCourseByAssignmentV2({
+    required String accessToken,
+    required String assignmentId,
+  }) async {
+    final response = await _requestJson(
+      method: 'GET',
+      accessToken: accessToken,
+      path: '$_assignmentsPath/$assignmentId/course',
+    );
+
+    final mapData = _readMapData(
+      response.body,
+      statusCode: response.statusCode,
+    );
+    return CourseSummary.fromJson(mapData);
   }
 
   Future<CourseSummary> createCourse({
@@ -66,7 +239,7 @@ class CourseApiClient {
     final response = await _requestJson(
       method: 'GET',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/enrollments',
+      path: '$_adminCoursesPath/$courseSlug/enrollments',
     );
 
     final listData = _readListData(
@@ -87,7 +260,7 @@ class CourseApiClient {
     final response = await _requestJson(
       method: 'POST',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/enrollments',
+      path: '$_adminCoursesPath/$courseSlug/enrollments',
       data: request.toJson(),
     );
 
@@ -106,7 +279,7 @@ class CourseApiClient {
     await _requestJson(
       method: 'DELETE',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/enrollments/$userId',
+      path: '$_adminCoursesPath/$courseSlug/enrollments/$userId',
       allowEmptySuccessBody: true,
     );
   }
@@ -120,7 +293,7 @@ class CourseApiClient {
     final response = await _requestJson(
       method: 'PATCH',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/enrollments/$userId',
+      path: '$_adminCoursesPath/$courseSlug/enrollments/$userId',
       data: request.toJson(),
     );
 
@@ -139,7 +312,7 @@ class CourseApiClient {
     final response = await _requestJson(
       method: 'GET',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/assignments/$assignmentId',
+      path: '$_adminCoursesPath/$courseSlug/assignments/$assignmentId',
     );
 
     final mapData = _readMapData(
@@ -158,7 +331,7 @@ class CourseApiClient {
       method: 'GET',
       accessToken: accessToken,
       path:
-          '$_coursesPath/$courseSlug/assignments/$assignmentId/submission-statuses',
+          '$_adminCoursesPath/$courseSlug/assignments/$assignmentId/submission-statuses',
     );
 
     final mapData = _readMapData(
@@ -174,18 +347,15 @@ class CourseApiClient {
     int? weekNo,
     String? status,
   }) async {
-    final queryParams = <String, dynamic>{};
-    if (weekNo != null) queryParams['weekNo'] = weekNo.toString();
-    if (status != null) queryParams['status'] = status;
-
-    final queryString = queryParams.isEmpty
-        ? ''
-        : '?${queryParams.entries.map((e) => '${e.key}=${Uri.encodeComponent(e.value.toString())}').join('&')}';
+    final query = _buildQueryString(<String, dynamic>{
+      if (weekNo != null) 'weekNo': weekNo,
+      if (status != null) 'status': status,
+    });
 
     final response = await _requestJson(
       method: 'GET',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/assignments$queryString',
+      path: '$_adminCoursesPath/$courseSlug/assignments$query',
     );
 
     final listData = _readListData(
@@ -206,7 +376,7 @@ class CourseApiClient {
     final response = await _requestJson(
       method: 'POST',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/assignments',
+      path: '$_adminCoursesPath/$courseSlug/assignments',
       data: request.toJson(),
     );
 
@@ -225,7 +395,7 @@ class CourseApiClient {
     final response = await _requestJson(
       method: 'PATCH',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug',
+      path: '$_adminCoursesPath/$courseSlug',
       data: {
         'fieldTag': request.fieldTag,
         'startDate': request.startDate,
@@ -254,7 +424,7 @@ class CourseApiClient {
     await _requestJson(
       method: 'DELETE',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug',
+      path: '$_adminCoursesPath/$courseSlug',
       allowEmptySuccessBody: true,
     );
   }
@@ -267,7 +437,7 @@ class CourseApiClient {
     await _requestJson(
       method: 'DELETE',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/assignments/$assignmentId',
+      path: '$_adminCoursesPath/$courseSlug/assignments/$assignmentId',
       allowEmptySuccessBody: true,
     );
   }
@@ -281,7 +451,7 @@ class CourseApiClient {
     final response = await _requestJson(
       method: 'PATCH',
       accessToken: accessToken,
-      path: '$_coursesPath/$courseSlug/assignments/$assignmentId',
+      path: '$_adminCoursesPath/$courseSlug/assignments/$assignmentId',
       data: request.toJson(),
     );
 
@@ -299,7 +469,7 @@ class CourseApiClient {
     Object? data,
     bool allowEmptySuccessBody = false,
   }) async {
-    final requestPath = path ?? _coursesPath;
+    final requestPath = path ?? _adminCoursesPath;
     final response = await dio.requestUri<dynamic>(
       Uri.parse('$baseUrl$requestPath'),
       data: data,
@@ -327,6 +497,20 @@ class CourseApiClient {
 
     _throwIfRequestFailed(statusCode: statusCode, decoded: decoded);
     return (statusCode: statusCode, body: decoded);
+  }
+
+  String _buildQueryString(Map<String, dynamic> queryParams) {
+    if (queryParams.isEmpty) {
+      return '';
+    }
+    final entries = queryParams.entries
+        .where((entry) => entry.value != null)
+        .map(
+          (entry) =>
+              '${entry.key}=${Uri.encodeQueryComponent(entry.value.toString())}',
+        )
+        .join('&');
+    return entries.isEmpty ? '' : '?$entries';
   }
 
   List _readListData(Map<String, dynamic> decoded, {required int statusCode}) {
@@ -386,8 +570,9 @@ class CourseApiClient {
     try {
       final decoded = jsonDecode(value);
       if (decoded is Map<String, dynamic>) return decoded;
-      if (decoded is Map)
+      if (decoded is Map) {
         return decoded.map((key, value) => MapEntry(key.toString(), value));
+      }
       throw CourseApiException(
         'Invalid response shape',
         statusCode: statusCode,

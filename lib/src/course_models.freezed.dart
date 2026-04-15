@@ -596,6 +596,1142 @@ $CourseMetadataCopyWith<$Res> get metadata {
 
 
 /// @nodoc
+mixin _$CourseWeek {
+
+ String get id; int get weekNo; String get title; String? get startDate; String? get endDate; DateTime? get createdAt; DateTime? get updatedAt;
+/// Create a copy of CourseWeek
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CourseWeekCopyWith<CourseWeek> get copyWith => _$CourseWeekCopyWithImpl<CourseWeek>(this as CourseWeek, _$identity);
+
+  /// Serializes this CourseWeek to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CourseWeek&&(identical(other.id, id) || other.id == id)&&(identical(other.weekNo, weekNo) || other.weekNo == weekNo)&&(identical(other.title, title) || other.title == title)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,weekNo,title,startDate,endDate,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'CourseWeek(id: $id, weekNo: $weekNo, title: $title, startDate: $startDate, endDate: $endDate, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CourseWeekCopyWith<$Res>  {
+  factory $CourseWeekCopyWith(CourseWeek value, $Res Function(CourseWeek) _then) = _$CourseWeekCopyWithImpl;
+@useResult
+$Res call({
+ String id, int weekNo, String title, String? startDate, String? endDate, DateTime? createdAt, DateTime? updatedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$CourseWeekCopyWithImpl<$Res>
+    implements $CourseWeekCopyWith<$Res> {
+  _$CourseWeekCopyWithImpl(this._self, this._then);
+
+  final CourseWeek _self;
+  final $Res Function(CourseWeek) _then;
+
+/// Create a copy of CourseWeek
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? weekNo = null,Object? title = null,Object? startDate = freezed,Object? endDate = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,weekNo: null == weekNo ? _self.weekNo : weekNo // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
+as String?,endDate: freezed == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
+as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CourseWeek].
+extension CourseWeekPatterns on CourseWeek {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CourseWeek value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CourseWeek() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CourseWeek value)  $default,){
+final _that = this;
+switch (_that) {
+case _CourseWeek():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CourseWeek value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CourseWeek() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  int weekNo,  String title,  String? startDate,  String? endDate,  DateTime? createdAt,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CourseWeek() when $default != null:
+return $default(_that.id,_that.weekNo,_that.title,_that.startDate,_that.endDate,_that.createdAt,_that.updatedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  int weekNo,  String title,  String? startDate,  String? endDate,  DateTime? createdAt,  DateTime? updatedAt)  $default,) {final _that = this;
+switch (_that) {
+case _CourseWeek():
+return $default(_that.id,_that.weekNo,_that.title,_that.startDate,_that.endDate,_that.createdAt,_that.updatedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  int weekNo,  String title,  String? startDate,  String? endDate,  DateTime? createdAt,  DateTime? updatedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _CourseWeek() when $default != null:
+return $default(_that.id,_that.weekNo,_that.title,_that.startDate,_that.endDate,_that.createdAt,_that.updatedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CourseWeek implements CourseWeek {
+  const _CourseWeek({this.id = '', this.weekNo = 0, this.title = '', this.startDate, this.endDate, this.createdAt, this.updatedAt});
+  factory _CourseWeek.fromJson(Map<String, dynamic> json) => _$CourseWeekFromJson(json);
+
+@override@JsonKey() final  String id;
+@override@JsonKey() final  int weekNo;
+@override@JsonKey() final  String title;
+@override final  String? startDate;
+@override final  String? endDate;
+@override final  DateTime? createdAt;
+@override final  DateTime? updatedAt;
+
+/// Create a copy of CourseWeek
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CourseWeekCopyWith<_CourseWeek> get copyWith => __$CourseWeekCopyWithImpl<_CourseWeek>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CourseWeekToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CourseWeek&&(identical(other.id, id) || other.id == id)&&(identical(other.weekNo, weekNo) || other.weekNo == weekNo)&&(identical(other.title, title) || other.title == title)&&(identical(other.startDate, startDate) || other.startDate == startDate)&&(identical(other.endDate, endDate) || other.endDate == endDate)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,weekNo,title,startDate,endDate,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'CourseWeek(id: $id, weekNo: $weekNo, title: $title, startDate: $startDate, endDate: $endDate, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CourseWeekCopyWith<$Res> implements $CourseWeekCopyWith<$Res> {
+  factory _$CourseWeekCopyWith(_CourseWeek value, $Res Function(_CourseWeek) _then) = __$CourseWeekCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, int weekNo, String title, String? startDate, String? endDate, DateTime? createdAt, DateTime? updatedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$CourseWeekCopyWithImpl<$Res>
+    implements _$CourseWeekCopyWith<$Res> {
+  __$CourseWeekCopyWithImpl(this._self, this._then);
+
+  final _CourseWeek _self;
+  final $Res Function(_CourseWeek) _then;
+
+/// Create a copy of CourseWeek
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? weekNo = null,Object? title = null,Object? startDate = freezed,Object? endDate = freezed,Object? createdAt = freezed,Object? updatedAt = freezed,}) {
+  return _then(_CourseWeek(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,weekNo: null == weekNo ? _self.weekNo : weekNo // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,startDate: freezed == startDate ? _self.startDate : startDate // ignore: cast_nullable_to_non_nullable
+as String?,endDate: freezed == endDate ? _self.endDate : endDate // ignore: cast_nullable_to_non_nullable
+as String?,createdAt: freezed == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CourseOutlineCourse {
+
+ String get id; String get slug;@JsonKey(name: 'fieldTag') String get targetTrack; String get title; String? get description; String get phase;
+/// Create a copy of CourseOutlineCourse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CourseOutlineCourseCopyWith<CourseOutlineCourse> get copyWith => _$CourseOutlineCourseCopyWithImpl<CourseOutlineCourse>(this as CourseOutlineCourse, _$identity);
+
+  /// Serializes this CourseOutlineCourse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CourseOutlineCourse&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.targetTrack, targetTrack) || other.targetTrack == targetTrack)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.phase, phase) || other.phase == phase));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,slug,targetTrack,title,description,phase);
+
+@override
+String toString() {
+  return 'CourseOutlineCourse(id: $id, slug: $slug, targetTrack: $targetTrack, title: $title, description: $description, phase: $phase)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CourseOutlineCourseCopyWith<$Res>  {
+  factory $CourseOutlineCourseCopyWith(CourseOutlineCourse value, $Res Function(CourseOutlineCourse) _then) = _$CourseOutlineCourseCopyWithImpl;
+@useResult
+$Res call({
+ String id, String slug,@JsonKey(name: 'fieldTag') String targetTrack, String title, String? description, String phase
+});
+
+
+
+
+}
+/// @nodoc
+class _$CourseOutlineCourseCopyWithImpl<$Res>
+    implements $CourseOutlineCourseCopyWith<$Res> {
+  _$CourseOutlineCourseCopyWithImpl(this._self, this._then);
+
+  final CourseOutlineCourse _self;
+  final $Res Function(CourseOutlineCourse) _then;
+
+/// Create a copy of CourseOutlineCourse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? targetTrack = null,Object? title = null,Object? description = freezed,Object? phase = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,targetTrack: null == targetTrack ? _self.targetTrack : targetTrack // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CourseOutlineCourse].
+extension CourseOutlineCoursePatterns on CourseOutlineCourse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CourseOutlineCourse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CourseOutlineCourse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CourseOutlineCourse value)  $default,){
+final _that = this;
+switch (_that) {
+case _CourseOutlineCourse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CourseOutlineCourse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CourseOutlineCourse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug, @JsonKey(name: 'fieldTag')  String targetTrack,  String title,  String? description,  String phase)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CourseOutlineCourse() when $default != null:
+return $default(_that.id,_that.slug,_that.targetTrack,_that.title,_that.description,_that.phase);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug, @JsonKey(name: 'fieldTag')  String targetTrack,  String title,  String? description,  String phase)  $default,) {final _that = this;
+switch (_that) {
+case _CourseOutlineCourse():
+return $default(_that.id,_that.slug,_that.targetTrack,_that.title,_that.description,_that.phase);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug, @JsonKey(name: 'fieldTag')  String targetTrack,  String title,  String? description,  String phase)?  $default,) {final _that = this;
+switch (_that) {
+case _CourseOutlineCourse() when $default != null:
+return $default(_that.id,_that.slug,_that.targetTrack,_that.title,_that.description,_that.phase);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CourseOutlineCourse implements CourseOutlineCourse {
+  const _CourseOutlineCourse({this.id = '', this.slug = '', @JsonKey(name: 'fieldTag') this.targetTrack = 'NO', this.title = '', this.description, this.phase = ''});
+  factory _CourseOutlineCourse.fromJson(Map<String, dynamic> json) => _$CourseOutlineCourseFromJson(json);
+
+@override@JsonKey() final  String id;
+@override@JsonKey() final  String slug;
+@override@JsonKey(name: 'fieldTag') final  String targetTrack;
+@override@JsonKey() final  String title;
+@override final  String? description;
+@override@JsonKey() final  String phase;
+
+/// Create a copy of CourseOutlineCourse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CourseOutlineCourseCopyWith<_CourseOutlineCourse> get copyWith => __$CourseOutlineCourseCopyWithImpl<_CourseOutlineCourse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CourseOutlineCourseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CourseOutlineCourse&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.targetTrack, targetTrack) || other.targetTrack == targetTrack)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.phase, phase) || other.phase == phase));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,slug,targetTrack,title,description,phase);
+
+@override
+String toString() {
+  return 'CourseOutlineCourse(id: $id, slug: $slug, targetTrack: $targetTrack, title: $title, description: $description, phase: $phase)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CourseOutlineCourseCopyWith<$Res> implements $CourseOutlineCourseCopyWith<$Res> {
+  factory _$CourseOutlineCourseCopyWith(_CourseOutlineCourse value, $Res Function(_CourseOutlineCourse) _then) = __$CourseOutlineCourseCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String slug,@JsonKey(name: 'fieldTag') String targetTrack, String title, String? description, String phase
+});
+
+
+
+
+}
+/// @nodoc
+class __$CourseOutlineCourseCopyWithImpl<$Res>
+    implements _$CourseOutlineCourseCopyWith<$Res> {
+  __$CourseOutlineCourseCopyWithImpl(this._self, this._then);
+
+  final _CourseOutlineCourse _self;
+  final $Res Function(_CourseOutlineCourse) _then;
+
+/// Create a copy of CourseOutlineCourse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? targetTrack = null,Object? title = null,Object? description = freezed,Object? phase = null,}) {
+  return _then(_CourseOutlineCourse(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,targetTrack: null == targetTrack ? _self.targetTrack : targetTrack // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CourseOutlineAssignment {
+
+@JsonKey(name: 'assignmentId') String get id; int get weekNo; int get orderInWeek; String get title; String get difficulty; String? get startAt; String? get endAt; bool get checked;
+/// Create a copy of CourseOutlineAssignment
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CourseOutlineAssignmentCopyWith<CourseOutlineAssignment> get copyWith => _$CourseOutlineAssignmentCopyWithImpl<CourseOutlineAssignment>(this as CourseOutlineAssignment, _$identity);
+
+  /// Serializes this CourseOutlineAssignment to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CourseOutlineAssignment&&(identical(other.id, id) || other.id == id)&&(identical(other.weekNo, weekNo) || other.weekNo == weekNo)&&(identical(other.orderInWeek, orderInWeek) || other.orderInWeek == orderInWeek)&&(identical(other.title, title) || other.title == title)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.checked, checked) || other.checked == checked));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,weekNo,orderInWeek,title,difficulty,startAt,endAt,checked);
+
+@override
+String toString() {
+  return 'CourseOutlineAssignment(id: $id, weekNo: $weekNo, orderInWeek: $orderInWeek, title: $title, difficulty: $difficulty, startAt: $startAt, endAt: $endAt, checked: $checked)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CourseOutlineAssignmentCopyWith<$Res>  {
+  factory $CourseOutlineAssignmentCopyWith(CourseOutlineAssignment value, $Res Function(CourseOutlineAssignment) _then) = _$CourseOutlineAssignmentCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: 'assignmentId') String id, int weekNo, int orderInWeek, String title, String difficulty, String? startAt, String? endAt, bool checked
+});
+
+
+
+
+}
+/// @nodoc
+class _$CourseOutlineAssignmentCopyWithImpl<$Res>
+    implements $CourseOutlineAssignmentCopyWith<$Res> {
+  _$CourseOutlineAssignmentCopyWithImpl(this._self, this._then);
+
+  final CourseOutlineAssignment _self;
+  final $Res Function(CourseOutlineAssignment) _then;
+
+/// Create a copy of CourseOutlineAssignment
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? weekNo = null,Object? orderInWeek = null,Object? title = null,Object? difficulty = null,Object? startAt = freezed,Object? endAt = freezed,Object? checked = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,weekNo: null == weekNo ? _self.weekNo : weekNo // ignore: cast_nullable_to_non_nullable
+as int,orderInWeek: null == orderInWeek ? _self.orderInWeek : orderInWeek // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String,startAt: freezed == startAt ? _self.startAt : startAt // ignore: cast_nullable_to_non_nullable
+as String?,endAt: freezed == endAt ? _self.endAt : endAt // ignore: cast_nullable_to_non_nullable
+as String?,checked: null == checked ? _self.checked : checked // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CourseOutlineAssignment].
+extension CourseOutlineAssignmentPatterns on CourseOutlineAssignment {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CourseOutlineAssignment value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CourseOutlineAssignment() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CourseOutlineAssignment value)  $default,){
+final _that = this;
+switch (_that) {
+case _CourseOutlineAssignment():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CourseOutlineAssignment value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CourseOutlineAssignment() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: 'assignmentId')  String id,  int weekNo,  int orderInWeek,  String title,  String difficulty,  String? startAt,  String? endAt,  bool checked)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CourseOutlineAssignment() when $default != null:
+return $default(_that.id,_that.weekNo,_that.orderInWeek,_that.title,_that.difficulty,_that.startAt,_that.endAt,_that.checked);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: 'assignmentId')  String id,  int weekNo,  int orderInWeek,  String title,  String difficulty,  String? startAt,  String? endAt,  bool checked)  $default,) {final _that = this;
+switch (_that) {
+case _CourseOutlineAssignment():
+return $default(_that.id,_that.weekNo,_that.orderInWeek,_that.title,_that.difficulty,_that.startAt,_that.endAt,_that.checked);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: 'assignmentId')  String id,  int weekNo,  int orderInWeek,  String title,  String difficulty,  String? startAt,  String? endAt,  bool checked)?  $default,) {final _that = this;
+switch (_that) {
+case _CourseOutlineAssignment() when $default != null:
+return $default(_that.id,_that.weekNo,_that.orderInWeek,_that.title,_that.difficulty,_that.startAt,_that.endAt,_that.checked);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CourseOutlineAssignment implements CourseOutlineAssignment {
+  const _CourseOutlineAssignment({@JsonKey(name: 'assignmentId') this.id = '', this.weekNo = 0, this.orderInWeek = 0, this.title = '', this.difficulty = 'MID', this.startAt, this.endAt, this.checked = false});
+  factory _CourseOutlineAssignment.fromJson(Map<String, dynamic> json) => _$CourseOutlineAssignmentFromJson(json);
+
+@override@JsonKey(name: 'assignmentId') final  String id;
+@override@JsonKey() final  int weekNo;
+@override@JsonKey() final  int orderInWeek;
+@override@JsonKey() final  String title;
+@override@JsonKey() final  String difficulty;
+@override final  String? startAt;
+@override final  String? endAt;
+@override@JsonKey() final  bool checked;
+
+/// Create a copy of CourseOutlineAssignment
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CourseOutlineAssignmentCopyWith<_CourseOutlineAssignment> get copyWith => __$CourseOutlineAssignmentCopyWithImpl<_CourseOutlineAssignment>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CourseOutlineAssignmentToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CourseOutlineAssignment&&(identical(other.id, id) || other.id == id)&&(identical(other.weekNo, weekNo) || other.weekNo == weekNo)&&(identical(other.orderInWeek, orderInWeek) || other.orderInWeek == orderInWeek)&&(identical(other.title, title) || other.title == title)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.startAt, startAt) || other.startAt == startAt)&&(identical(other.endAt, endAt) || other.endAt == endAt)&&(identical(other.checked, checked) || other.checked == checked));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,weekNo,orderInWeek,title,difficulty,startAt,endAt,checked);
+
+@override
+String toString() {
+  return 'CourseOutlineAssignment(id: $id, weekNo: $weekNo, orderInWeek: $orderInWeek, title: $title, difficulty: $difficulty, startAt: $startAt, endAt: $endAt, checked: $checked)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CourseOutlineAssignmentCopyWith<$Res> implements $CourseOutlineAssignmentCopyWith<$Res> {
+  factory _$CourseOutlineAssignmentCopyWith(_CourseOutlineAssignment value, $Res Function(_CourseOutlineAssignment) _then) = __$CourseOutlineAssignmentCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: 'assignmentId') String id, int weekNo, int orderInWeek, String title, String difficulty, String? startAt, String? endAt, bool checked
+});
+
+
+
+
+}
+/// @nodoc
+class __$CourseOutlineAssignmentCopyWithImpl<$Res>
+    implements _$CourseOutlineAssignmentCopyWith<$Res> {
+  __$CourseOutlineAssignmentCopyWithImpl(this._self, this._then);
+
+  final _CourseOutlineAssignment _self;
+  final $Res Function(_CourseOutlineAssignment) _then;
+
+/// Create a copy of CourseOutlineAssignment
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? weekNo = null,Object? orderInWeek = null,Object? title = null,Object? difficulty = null,Object? startAt = freezed,Object? endAt = freezed,Object? checked = null,}) {
+  return _then(_CourseOutlineAssignment(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,weekNo: null == weekNo ? _self.weekNo : weekNo // ignore: cast_nullable_to_non_nullable
+as int,orderInWeek: null == orderInWeek ? _self.orderInWeek : orderInWeek // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String,startAt: freezed == startAt ? _self.startAt : startAt // ignore: cast_nullable_to_non_nullable
+as String?,endAt: freezed == endAt ? _self.endAt : endAt // ignore: cast_nullable_to_non_nullable
+as String?,checked: null == checked ? _self.checked : checked // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CourseOutline {
+
+ CourseOutlineCourse get course; int get totalAssignments; List<CourseOutlineAssignment> get assignments;
+/// Create a copy of CourseOutline
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CourseOutlineCopyWith<CourseOutline> get copyWith => _$CourseOutlineCopyWithImpl<CourseOutline>(this as CourseOutline, _$identity);
+
+  /// Serializes this CourseOutline to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CourseOutline&&(identical(other.course, course) || other.course == course)&&(identical(other.totalAssignments, totalAssignments) || other.totalAssignments == totalAssignments)&&const DeepCollectionEquality().equals(other.assignments, assignments));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,course,totalAssignments,const DeepCollectionEquality().hash(assignments));
+
+@override
+String toString() {
+  return 'CourseOutline(course: $course, totalAssignments: $totalAssignments, assignments: $assignments)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CourseOutlineCopyWith<$Res>  {
+  factory $CourseOutlineCopyWith(CourseOutline value, $Res Function(CourseOutline) _then) = _$CourseOutlineCopyWithImpl;
+@useResult
+$Res call({
+ CourseOutlineCourse course, int totalAssignments, List<CourseOutlineAssignment> assignments
+});
+
+
+$CourseOutlineCourseCopyWith<$Res> get course;
+
+}
+/// @nodoc
+class _$CourseOutlineCopyWithImpl<$Res>
+    implements $CourseOutlineCopyWith<$Res> {
+  _$CourseOutlineCopyWithImpl(this._self, this._then);
+
+  final CourseOutline _self;
+  final $Res Function(CourseOutline) _then;
+
+/// Create a copy of CourseOutline
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? course = null,Object? totalAssignments = null,Object? assignments = null,}) {
+  return _then(_self.copyWith(
+course: null == course ? _self.course : course // ignore: cast_nullable_to_non_nullable
+as CourseOutlineCourse,totalAssignments: null == totalAssignments ? _self.totalAssignments : totalAssignments // ignore: cast_nullable_to_non_nullable
+as int,assignments: null == assignments ? _self.assignments : assignments // ignore: cast_nullable_to_non_nullable
+as List<CourseOutlineAssignment>,
+  ));
+}
+/// Create a copy of CourseOutline
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CourseOutlineCourseCopyWith<$Res> get course {
+  
+  return $CourseOutlineCourseCopyWith<$Res>(_self.course, (value) {
+    return _then(_self.copyWith(course: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [CourseOutline].
+extension CourseOutlinePatterns on CourseOutline {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CourseOutline value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CourseOutline() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CourseOutline value)  $default,){
+final _that = this;
+switch (_that) {
+case _CourseOutline():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CourseOutline value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CourseOutline() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( CourseOutlineCourse course,  int totalAssignments,  List<CourseOutlineAssignment> assignments)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CourseOutline() when $default != null:
+return $default(_that.course,_that.totalAssignments,_that.assignments);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( CourseOutlineCourse course,  int totalAssignments,  List<CourseOutlineAssignment> assignments)  $default,) {final _that = this;
+switch (_that) {
+case _CourseOutline():
+return $default(_that.course,_that.totalAssignments,_that.assignments);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( CourseOutlineCourse course,  int totalAssignments,  List<CourseOutlineAssignment> assignments)?  $default,) {final _that = this;
+switch (_that) {
+case _CourseOutline() when $default != null:
+return $default(_that.course,_that.totalAssignments,_that.assignments);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CourseOutline implements CourseOutline {
+  const _CourseOutline({required this.course, this.totalAssignments = 0, final  List<CourseOutlineAssignment> assignments = const []}): _assignments = assignments;
+  factory _CourseOutline.fromJson(Map<String, dynamic> json) => _$CourseOutlineFromJson(json);
+
+@override final  CourseOutlineCourse course;
+@override@JsonKey() final  int totalAssignments;
+ final  List<CourseOutlineAssignment> _assignments;
+@override@JsonKey() List<CourseOutlineAssignment> get assignments {
+  if (_assignments is EqualUnmodifiableListView) return _assignments;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_assignments);
+}
+
+
+/// Create a copy of CourseOutline
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CourseOutlineCopyWith<_CourseOutline> get copyWith => __$CourseOutlineCopyWithImpl<_CourseOutline>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CourseOutlineToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CourseOutline&&(identical(other.course, course) || other.course == course)&&(identical(other.totalAssignments, totalAssignments) || other.totalAssignments == totalAssignments)&&const DeepCollectionEquality().equals(other._assignments, _assignments));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,course,totalAssignments,const DeepCollectionEquality().hash(_assignments));
+
+@override
+String toString() {
+  return 'CourseOutline(course: $course, totalAssignments: $totalAssignments, assignments: $assignments)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CourseOutlineCopyWith<$Res> implements $CourseOutlineCopyWith<$Res> {
+  factory _$CourseOutlineCopyWith(_CourseOutline value, $Res Function(_CourseOutline) _then) = __$CourseOutlineCopyWithImpl;
+@override @useResult
+$Res call({
+ CourseOutlineCourse course, int totalAssignments, List<CourseOutlineAssignment> assignments
+});
+
+
+@override $CourseOutlineCourseCopyWith<$Res> get course;
+
+}
+/// @nodoc
+class __$CourseOutlineCopyWithImpl<$Res>
+    implements _$CourseOutlineCopyWith<$Res> {
+  __$CourseOutlineCopyWithImpl(this._self, this._then);
+
+  final _CourseOutline _self;
+  final $Res Function(_CourseOutline) _then;
+
+/// Create a copy of CourseOutline
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? course = null,Object? totalAssignments = null,Object? assignments = null,}) {
+  return _then(_CourseOutline(
+course: null == course ? _self.course : course // ignore: cast_nullable_to_non_nullable
+as CourseOutlineCourse,totalAssignments: null == totalAssignments ? _self.totalAssignments : totalAssignments // ignore: cast_nullable_to_non_nullable
+as int,assignments: null == assignments ? _self._assignments : assignments // ignore: cast_nullable_to_non_nullable
+as List<CourseOutlineAssignment>,
+  ));
+}
+
+/// Create a copy of CourseOutline
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CourseOutlineCourseCopyWith<$Res> get course {
+  
+  return $CourseOutlineCourseCopyWith<$Res>(_self.course, (value) {
+    return _then(_self.copyWith(course: value));
+  });
+}
+}
+
+
+/// @nodoc
 mixin _$CreateCourseRequest {
 
  String get title; String get slug; String? get description; String get phase; String get targetTrack; String get startDate; String get endDate;
